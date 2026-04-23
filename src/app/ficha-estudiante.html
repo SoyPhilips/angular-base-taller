@@ -1,0 +1,77 @@
+<section class="contenedor">
+  <header class="encabezado">
+    <div>
+      <h1>Ficha Interactiva del Estudiante Unipaz</h1>
+      <p class="subtitulo">Taller 01 - String Interpolation y Data Binding</p>
+    </div>
+  </header>
+
+  <section class="tarjeta">
+    <h2>Formulario</h2>
+    <div class="grid-formulario">
+      <label>
+        Nombre completo
+        <input type="text" [(ngModel)]="nombre" name="nombre" placeholder="Ej: Carlos Eduardo Garcia" />
+      </label>
+
+      <label>
+        Codigo estudiantil
+        <input type="number" [(ngModel)]="codigo" name="codigo" />
+      </label>
+
+      <label>
+        Programa academico
+        <select [(ngModel)]="programa" name="programa">
+          <option value="PBC">PBC</option>
+          <option value="Ing. Sistemas">Ing. Sistemas</option>
+          <option value="Ing. Ambiental">Ing. Ambiental</option>
+          <option value="Derecho">Derecho</option>
+        </select>
+      </label>
+
+      <label>
+        Semestre (1-10): {{ semestre }}
+        <input type="range" min="1" max="10" [(ngModel)]="semestre" name="semestre" />
+      </label>
+
+      <label>
+        Correo institucional
+        <input type="email" [(ngModel)]="correo" name="correo" placeholder="usuario@unipaz.edu.co" />
+      </label>
+
+      <label class="campo-check">
+        <input type="checkbox" [(ngModel)]="tieneBeca" name="tieneBeca" />
+        Tiene beca Icetex
+      </label>
+
+      <label>
+        Color favorito
+        <input type="color" [(ngModel)]="colorFavorito" name="colorFavorito" />
+      </label>
+    </div>
+
+    <div class="acciones">
+      <button type="button" [disabled]="!nombre || !correo" (click)="guardar()">Guardar</button>
+      <button type="button" class="boton-secundario" (click)="limpiar()">Limpiar</button>
+    </div>
+  </section>
+
+  @if (nombre) {
+    <section class="tarjeta vista-previa" [class.semestre-avanzado]="semestre >= 7">
+      <h2>Vista Previa</h2>
+      <p>Hola, {{ nombre }}, estudiante de {{ programa }} - Unipaz</p>
+      <p>Codigo: {{ codigo || 'Sin codigo' }}</p>
+      <p>Semestre actual: {{ semestre }}</p>
+      <p>Correo: {{ correo || 'Sin correo' }} {{ correoValido() ? '✓' : '✗' }}</p>
+      <p>Beca Icetex: {{ tieneBeca ? 'Si' : 'No' }}</p>
+      <p>Estado: {{ estadoGuardado() }}</p>
+      <p>Guardados realizados: {{ contadorGuardados() }}</p>
+
+      <div class="muestra-color" [style.backgroundColor]="colorFavorito">
+        <span class="insignia">Estudiante Unipaz</span>
+        <strong>{{ nombre }}</strong>
+        <small>{{ programa }} · Semestre {{ semestre }}</small>
+      </div>
+    </section>
+  }
+</section>

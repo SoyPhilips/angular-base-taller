@@ -1,12 +1,11 @@
-import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Component } from '@angular/core';
+import { FichaEstudianteComponent } from './ficha-estudiante';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [FichaEstudianteComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('angular-base');
 }
